@@ -1,15 +1,14 @@
 # VoiceDesk
 
-VoiceDesk is a phone-based AI receptionist prototype using Twilio Programmable Voice, Twilio speech recognition, and the OpenAI Responses API.
+VoiceDesk is a real-time phone receptionist built with **Twilio Conversation Relay** and the OpenAI Responses API.
 
-## Features
+## What it does
 
-- Twilio inbound voice webhook returning TwiML
-- Speech capture through Twilio `<Gather input="speech">`
-- Optional concise AI replies through OpenAI Responses API
-- Twilio SDK signature validation when `TWILIO_AUTH_TOKEN` is configured
-- Configurable greeting and fallback response
-- Health endpoint reports whether Twilio and AI credentials are configured
+- Connects an inbound Twilio call to Conversation Relay over a secure WebSocket
+- Uses Twilio for live speech recognition, turn detection, interruption handling, and speech synthesis
+- Sends caller turns to an OpenAI model and returns spoken text responses
+- Keeps short per-call conversational context, including after Conversation Relay reconnects
+- Validates Twilio HTTP webhooks and WebSocket handshakes using the Twilio Node SDK
 
 ## Run
 
@@ -19,13 +18,13 @@ cp .env.example .env
 npm start
 ```
 
-Deploy to a public HTTPS URL and set `PUBLIC_BASE_URL`, `TWILIO_AUTH_TOKEN`, and optionally `OPENAI_API_KEY`. Set the Twilio number's Voice webhook to `POST https://YOUR_HOST/voice`.
+Deploy to a public HTTPS/WSS host and configure `PUBLIC_BASE_URL`, `PUBLIC_WS_URL`, `TWILIO_AUTH_TOKEN`, and `OPENAI_API_KEY`. Set the Twilio number's Voice webhook to `POST https://YOUR_HOST/voice`.
 
-See [docs/SETUP.md](docs/SETUP.md) for the full checklist.
+See [docs/SETUP.md](docs/SETUP.md) for Twilio Console setup and testing.
 
-## Safety and limitations
+## Limitations
 
-This prototype captures a caller's spoken request and returns a spoken response. It does not make outbound calls, book appointments, access a CRM, or transfer calls. It must not be used for emergency dispatch. Add explicit caller notice/consent, persistent encrypted storage, retention controls, human escalation, and operational monitoring before production.
+This is a receptionist prototype, not a production booking or dispatch system. It cannot actually create appointments, transfer calls, access a CRM, or execute payments. The call log is in memory. Add consent/notice, encrypted persistent storage, retention controls, human escalation, and operational monitoring before production.
 
 ## License
 
