@@ -92,6 +92,7 @@ const server = http.createServer(async (req, res) => {
     const from = params.get("From") || "";
     if (action === "capture" || speech) {
       calls.unshift({ callSid, from, intent: speech, at: new Date().toISOString() });
+      if (calls.length > 1000) calls.length = 1000;
       let reply;
       try {
         reply = await answerWithAI(callSid, speech || "The caller did not provide speech.");
@@ -120,6 +121,8 @@ const server = http.createServer(async (req, res) => {
       duration: params.get("CallDuration"),
       at: new Date().toISOString()
     });
+    if (calls.length > 1000) calls.length = 1000;
+    if (["completed", "busy", "failed", "no-answer", "canceled"].includes(params.get("CallStatus"))) conversations.delete(params.get("CallSid"));
     res.writeHead(204);
     return res.end();
   }
