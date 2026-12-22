@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs/promises";test("Twilio setup documents signature validation and HTTPS",async()=>{const s=await fs.readFile(new URL("../docs/SETUP.md",import.meta.url),"utf8");assert.match(s,/TWILIO_AUTH_TOKEN/);assert.match(s,/HTTPS/);assert.match(s,/signature/);});
