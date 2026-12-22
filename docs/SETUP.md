@@ -27,7 +27,7 @@ Dial the Twilio number. VoiceDesk greets the caller, receives real-time `prompt`
 
 ## Security and limitations
 
-Twilio HTTP webhooks and WebSocket handshakes are validated with the Twilio Node SDK when `TWILIO_AUTH_TOKEN` is set. Production mode refuses unsigned requests. Keep `PUBLIC_BASE_URL` and `PUBLIC_WS_URL` exact, including the correct host and path.
+Twilio HTTP webhooks and WebSocket handshakes are signature-validated with the Twilio Node SDK when `TWILIO_AUTH_TOKEN` is set. Production mode refuses unsigned requests. Keep `PUBLIC_BASE_URL` and `PUBLIC_WS_URL` exact, including the correct host and path.
 
 The agent can answer and clarify, but it must not claim to book, transfer, refund, or perform actions that have not actually happened. It does not connect to a CRM or schedule system. It must not be used for emergency dispatch. The call log is in memory and resets on restart; add encrypted persistence, caller notice/consent, retention controls, human escalation, and monitoring before production.
 
