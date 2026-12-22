@@ -1,10 +1,15 @@
 # VoiceDesk
 
-A configurable phone-based AI receptionist built on Twilio Programmable Voice. It answers inbound calls, gathers caller intent, routes requests, and records call outcomes.
+VoiceDesk is a phone-based AI receptionist prototype using Twilio Programmable Voice, Twilio speech recognition, and the OpenAI Responses API.
 
-## Status
+## Features
 
-Early prototype scaffold. A public HTTPS deployment and Twilio credentials/phone number are required for live calls.
+- Twilio inbound voice webhook returning TwiML
+- Speech capture through Twilio `<Gather input="speech">`
+- Optional concise AI replies through OpenAI Responses API
+- Twilio SDK signature validation when `TWILIO_AUTH_TOKEN` is configured
+- Configurable greeting and fallback response
+- Health endpoint reports whether Twilio and AI credentials are configured
 
 ## Run
 
@@ -14,9 +19,13 @@ cp .env.example .env
 npm start
 ```
 
-Configure the Twilio phone number's Voice webhook as `POST https://YOUR_HOST/voice`. Configure the status callback as `POST https://YOUR_HOST/voice/status`.
+Deploy to a public HTTPS URL and set `PUBLIC_BASE_URL`, `TWILIO_AUTH_TOKEN`, and optionally `OPENAI_API_KEY`. Set the Twilio number's Voice webhook to `POST https://YOUR_HOST/voice`.
 
-Set `TWILIO_AUTH_TOKEN` to validate signed Twilio requests. Never expose account credentials in frontend code or commit `.env`.
+See [docs/SETUP.md](docs/SETUP.md) for the full checklist.
+
+## Safety and limitations
+
+This prototype captures a caller's spoken request and returns a spoken response. It does not make outbound calls, book appointments, access a CRM, or transfer calls. It must not be used for emergency dispatch. Add explicit caller notice/consent, persistent encrypted storage, retention controls, human escalation, and operational monitoring before production.
 
 ## License
 
